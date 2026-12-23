@@ -145,6 +145,7 @@
 		414396C22023316C005E3FAF /* AppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414396C12023316C005E3FAF /* AppearanceManager.swift */; };
 		4144C4661A0ED6C700918C89 /* Reachability.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D3784E6183A99E1009EE944 /* Reachability.m */; };
 		4152F1621FEF19BD00F1908B /* KeychainCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4152F1611FEF19BD00F1908B /* KeychainCoordinator.swift */; };
+		0DBEE2061B8B468FA79A46FD /* VideoPlayerControlsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F341A2A11B49C1AE58C20E /* VideoPlayerControlsTests.swift */; };
 		41533C9E2113392F00EC3ABA /* URLHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41533C9D2113392F00EC3ABA /* URLHandlerTests.swift */; };
 		416443862048419E00CAC646 /* DeviceMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416443852048419E00CAC646 /* DeviceMotion.swift */; };
 		416DACB720B6DB9A001BC75D /* PlayingExternallyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416DACB620B6DB9A001BC75D /* PlayingExternallyView.swift */; };
@@ -1872,6 +1873,7 @@
 		414396C12023316C005E3FAF /* AppearanceManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppearanceManager.swift; sourceTree = "<group>"; };
 		4152F1611FEF19BD00F1908B /* KeychainCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainCoordinator.swift; sourceTree = "<group>"; };
 		41533C91211338D500EC3ABA /* VLC-iOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "VLC-iOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		09F341A2A11B49C1AE58C20E /* VideoPlayerControlsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerControlsTests.swift; sourceTree = "<group>"; };
 		41533C9D2113392F00EC3ABA /* URLHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLHandlerTests.swift; sourceTree = "<group>"; };
 		41533CA1211343D100EC3ABA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = ../../Testing/Unit/Info.plist; sourceTree = "<group>"; };
 		416443852048419E00CAC646 /* DeviceMotion.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeviceMotion.swift; sourceTree = "<group>"; };
@@ -3199,6 +3201,7 @@
 				448BA84C2D84E1DE008CCDFF /* PreferenceSettingTestsSuccess.plist */,
 				448BA84A2D832D30008CCDFF /* PreferenceSettingTests.swift */,
 				41533CA1211343D100EC3ABA /* Info.plist */,
+				09F341A2A11B49C1AE58C20E /* VideoPlayerControlsTests.swift */,
 				41533C9D2113392F00EC3ABA /* URLHandlerTests.swift */,
 				C7BD85C99AD3F91C426A7412 /* GoogleDriveShortcutTests.m */,
 				B772A1001234567800000002 /* PlaylistExpansionTests.m */,
@@ -5999,6 +6002,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0DBEE2061B8B468FA79A46FD /* VideoPlayerControlsTests.swift in Sources */,
 				41533C9E2113392F00EC3ABA /* URLHandlerTests.swift in Sources */,
 				D921F2C300E91C4065FADF52 /* GoogleDriveShortcutTests.m in Sources */,
 				B772A1001234567800000001 /* PlaylistExpansionTests.m in Sources */,

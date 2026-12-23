@@ -20,6 +20,10 @@ protocol MediaScrubProgressBarDelegate: AnyObject {
 class MediaScrubProgressBar: UIStackView {
     weak var delegate: MediaScrubProgressBarDelegate?
     private var playbackService = PlaybackService.sharedInstance()
+    var seekIntervals = PlayerSeekIntervals(backward: 0, forward: 0) {
+        didSet { initAccessibility() }
+    }
+
     private var positionSet: Bool = true
     private(set) var isScrubbing: Bool = false
     var shouldHideScrubLabels: Bool = false
@@ -143,13 +147,13 @@ class MediaScrubProgressBar: UIStackView {
         accessibilityTraits = [.adjustable, .updatesFrequently]
 
         let forward = UIAccessibilityCustomAction
-            .create(name: NSLocalizedString("FWD_BUTTON", comment: ""),
+            .create(name: seekIntervals.forwardAction,
                     image: UIImage(systemName: "plus.arrow.trianglehead.clockwise"),
                     target: self,
                     selector: #selector(handleAccessibilityForward))
 
         let backward = UIAccessibilityCustomAction
-            .create(name: NSLocalizedString("BWD_BUTTON", comment: ""),
+            .create(name: seekIntervals.backwardAction,
                     image: UIImage(systemName: "minus.arrow.trianglehead.counterclockwise"),
                     target: self,
                     selector: #selector(handleAccessibilityBackward))
@@ -166,14 +170,12 @@ class MediaScrubProgressBar: UIStackView {
     }
 
     @objc private func handleAccessibilityForward() -> Bool {
-        let defaults = UserDefaults.standard
-        playbackService.jumpForward(Int32(defaults.integer(forKey: kVLCSettingPlaybackForwardSkipLength)))
+        playbackService.jumpForward(Int32(seekIntervals.forward))
         return true
     }
 
     @objc private func handleAccessibilityBackward() -> Bool {
-        let defaults = UserDefaults.standard
-        playbackService.jumpBackward(Int32(defaults.integer(forKey: kVLCSettingPlaybackBackwardSkipLength)))
+        playbackService.jumpBackward(Int32(seekIntervals.backward))
         return true
     }
 

@@ -30,6 +30,38 @@ fileprivate enum PlayerSeekGestureType {
     case swipe
 }
 
+struct PlayerSeekIntervals {
+    let backward: Int
+    let forward: Int
+
+    init(backward: Int, forward: Int, linked: Bool = false) {
+        self.backward = linked ? forward : backward
+        self.forward = forward
+    }
+
+    private static let durationFormatter: DateComponentsFormatter = {
+        let formatter = DateComponentsFormatter()
+        formatter.allowedUnits = .second
+        formatter.unitsStyle = .full
+        return formatter
+    }()
+
+    var backwardAction: String {
+        action(NSLocalizedString("BWD_BUTTON", comment: ""), seconds: backward)
+    }
+
+    var forwardAction: String {
+        action(NSLocalizedString("FWD_BUTTON", comment: ""), seconds: forward)
+    }
+
+    private func action(_ name: String, seconds: Int) -> String {
+        guard seconds > 0, let duration = Self.durationFormatter.string(from: TimeInterval(seconds)) else {
+            return name
+        }
+        return "\(name), \(duration)"
+    }
+}
+
 class PlayerViewController: UIViewController {
     // MARK: - Slider Gesture Contol
 
@@ -86,8 +118,9 @@ class PlayerViewController: UIViewController {
     let gameControllerManager = GameControllerManager()
     
     // MARK: Seek
-    var seekForwardBy: Int = 0
-    var seekBackwardBy: Int = 0
+    private(set) var seekIntervals = PlayerSeekIntervals(backward: 0, forward: 0)
+    var seekForwardBy: Int { seekIntervals.forward }
+    var seekBackwardBy: Int { seekIntervals.backward }
     var numberOfGestureSeek: Int = 0
     var totalSeekDuration: Int = 0
     var seekForwardBySwipe: Int = 0
@@ -1138,8 +1171,11 @@ class PlayerViewController: UIViewController {
 
         tapSwipeEqual = defaults.bool(forKey: kVLCSettingPlaybackTapSwipeEqual)
         forwardBackwardEqual = defaults.bool(forKey: kVLCSettingPlaybackForwardBackwardEqual)
-        seekForwardBy = defaults.integer(forKey: kVLCSettingPlaybackForwardSkipLength)
-        seekBackwardBy = forwardBackwardEqual ? seekForwardBy : defaults.integer(forKey: kVLCSettingPlaybackBackwardSkipLength)
+        seekIntervals = PlayerSeekIntervals(
+            backward: defaults.integer(forKey: kVLCSettingPlaybackBackwardSkipLength),
+            forward: defaults.integer(forKey: kVLCSettingPlaybackForwardSkipLength),
+            linked: forwardBackwardEqual)
+        mediaScrubProgressBar.seekIntervals = seekIntervals
         seekForwardBySwipe = tapSwipeEqual ? seekForwardBy : defaults.integer(forKey: kVLCSettingPlaybackForwardSkipLengthSwipe)
 
         if tapSwipeEqual, forwardBackwardEqual {
