@@ -437,7 +437,7 @@ class VideoPlayerViewController: PlayerViewController {
         mediaScrubProgressBar.updateInterfacePosition()
 
         setControlsHidden(false, animated: false)
-        videoPlayerControls.updateSkipButtonImages(backwardBy: seekBackwardBy, forwardBy: seekForwardBy)
+        videoPlayerControls.updateSkipButtons(seekIntervals)
 
         // Make sure interface is enabled on
         setPlayerInterfaceEnabled(true)
@@ -740,13 +740,13 @@ class VideoPlayerViewController: PlayerViewController {
                     selector: #selector(handleAccessibilityClose))
 
         let forward = UIAccessibilityCustomAction
-            .create(name: NSLocalizedString("FWD_BUTTON", comment: ""),
+            .create(name: seekIntervals.forwardAction,
                     image: UIImage(systemName: "plus.arrow.trianglehead.clockwise"),
                     target: self,
                     selector: #selector(handleAccessibilityForward))
 
         let backward = UIAccessibilityCustomAction
-            .create(name: NSLocalizedString("BWD_BUTTON", comment: ""),
+            .create(name: seekIntervals.backwardAction,
                     image: UIImage(systemName: "minus.arrow.trianglehead.counterclockwise"),
                     target: self,
                     selector: #selector(handleAccessibilityBackward))
@@ -1075,12 +1075,12 @@ class VideoPlayerViewController: PlayerViewController {
     }
 
     @objc private func handleAccessibilityForward() -> Bool {
-        jumpForwards()
+        jumpForwards(seekForwardBy)
         return true
     }
 
     @objc private func handleAccessibilityBackward() -> Bool {
-        jumpBackwards()
+        jumpBackwards(seekBackwardBy)
         return true
     }
 

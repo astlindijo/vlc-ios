@@ -227,11 +227,6 @@ class VideoPlayerControls: UIView {
         repeatButton.accessibilityHint = NSLocalizedString("REPEAT_HINT",
                                                            comment: "")
 
-        backwardButton.accessibilityLabel = NSLocalizedString("BACKWARD_BUTTON",
-                                                              comment: "")
-        backwardButton.accessibilityHint = NSLocalizedString("BACKWARD_HINT",
-                                                             comment: "")
-
         previousMediaButton.accessibilityLabel = NSLocalizedString("PREVIOUS_BUTTON",
                                                                    comment: "")
         previousMediaButton.accessibilityHint = NSLocalizedString("PREVIOUS_HINT",
@@ -246,11 +241,6 @@ class VideoPlayerControls: UIView {
                                                                comment: "")
         nextMediaButton.accessibilityHint = NSLocalizedString("NEXT_HINT",
                                                               comment: "")
-
-        forwardButton.accessibilityLabel = NSLocalizedString("FORWARD_BUTTON",
-                                                             comment: "")
-        forwardButton.accessibilityHint = NSLocalizedString("FORWARD_HINT",
-                                                            comment: "")
 
         shuffleButton.accessibilityLabel = NSLocalizedString("SHUFFLE",
                                                              comment: "")
@@ -283,9 +273,11 @@ class VideoPlayerControls: UIView {
         playPauseButton.configuration?.image = UIImage(systemName: isPlaying ? "pause.fill" : "play.fill")
     }
 
-    func updateSkipButtonImages(backwardBy: Int, forwardBy: Int) {
-        backwardButton.configuration?.image = Self.skipImage(named: "gobackward", seconds: backwardBy)
-        forwardButton.configuration?.image = Self.skipImage(named: "goforward", seconds: forwardBy)
+    func updateSkipButtons(_ intervals: PlayerSeekIntervals) {
+        backwardButton.accessibilityLabel = intervals.backwardAction
+        forwardButton.accessibilityLabel = intervals.forwardAction
+        backwardButton.configuration?.image = Self.skipImage(named: "gobackward", seconds: intervals.backward)
+        forwardButton.configuration?.image = Self.skipImage(named: "goforward", seconds: intervals.forward)
     }
 
     private static func skipImage(named name: String, seconds: Int) -> UIImage? {
@@ -306,15 +298,16 @@ class VideoPlayerControls: UIView {
             configuration.background.customView = VideoControlBackgroundView()
             configuration.background.backgroundInsets = NSDirectionalEdgeInsets(
                 top: touchOutset, leading: touchOutset, bottom: touchOutset, trailing: touchOutset)
+        } else {
+            configuration.background.backgroundColor = UIColor.black.withAlphaComponent(0.55)
+            configuration.contentInsets = .zero
         }
         let button = WideTouchButton(configuration: configuration)
         if hasGlassBackground {
             button.horizontalTouchOutset = Self.playPauseSideTouchOutset - touchOutset
         } else {
-            button.layer.shadowColor = UIColor.black.cgColor
-            button.layer.shadowOffset = CGSize(width: 0, height: 1)
-            button.layer.shadowRadius = 3
-            button.layer.shadowOpacity = 0.45
+            // Use the extra height of the central play target without stealing horizontal taps.
+            button.verticalTouchOutset = touchOutset
         }
         button.translatesAutoresizingMaskIntoConstraints = false
         button.heightAnchor.constraint(equalTo: button.widthAnchor).isActive = true
@@ -463,8 +456,9 @@ extension VideoPlayerControls {
 
 final class WideTouchButton: UIButton {
     var horizontalTouchOutset: CGFloat = 0
+    var verticalTouchOutset: CGFloat = 0
 
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
-        return bounds.insetBy(dx: -horizontalTouchOutset, dy: 0).contains(point)
+        return bounds.insetBy(dx: -horizontalTouchOutset, dy: -verticalTouchOutset).contains(point)
     }
 }
